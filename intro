@@ -1,0 +1,667 @@
+# Spring Boot – Day 1
+## Introduction, Setup, Project Structure, HTTP, REST API and URL Mapping
+
+---
+
+## 1. What is Spring Boot?
+
+Spring Boot is a Java framework used to build applications easily and quickly.
+
+It simplifies Spring application development by providing:
+
+- Auto-configuration
+- Embedded servers
+- Starter dependencies
+- Less manual configuration
+- Easy project setup
+
+**Example:** We can create a web application using Spring Boot without manually configuring an external Tomcat server.
+
+### Spring vs Spring Boot
+
+| Spring Framework | Spring Boot |
+|---|---|
+| Requires more configuration | Reduces configuration |
+| More setup is needed | Quick project setup |
+| Server configuration may be manual | Provides embedded server support |
+| Flexible configuration | Provides sensible defaults |
+
+---
+
+## 2. Important Technologies
+
+| Technology | Purpose |
+|---|---|
+| Java | Programming language |
+| Spring Framework | Framework for Java applications |
+| Spring Boot | Simplifies Spring development |
+| Maven | Manages dependencies and builds projects |
+| Tomcat | Web server and servlet container |
+| HTTP | Communication protocol between client and server |
+| REST API | Common way to design web APIs |
+
+---
+
+## 3. Creating a Spring Boot Project
+
+We created our project using:
+
+Website: https://start.spring.io/
+
+### Project Configuration
+
+- Project: Maven
+- Language: Java
+- Spring Boot: 4.2.1
+- Group: `com.example`
+- Artifact: `demo`
+- Package: `com.example.demo`
+- Packaging: Jar
+- Java: 21
+- Dependency: Spring Web
+
+We imported the project into Eclipse using:
+
+**File → Import → Maven → Existing Maven Projects**
+
+**Important:** Spring Tools is not compulsory for creating or running a Spring Boot project.
+
+---
+
+## 4. Spring Boot Project Structure
+
+| File / Folder | Purpose |
+|---|---|
+| `src/main/java` | Contains Java source code |
+| `DemoApplication.java` | Main application class |
+| `src/main/resources` | Contains application resources |
+| `application.properties` | Application configuration |
+| `static` | Stores CSS, images and other static files |
+| `templates` | Stores HTML templates |
+| `src/test/java` | Contains test code |
+| `pom.xml` | Maven configuration and dependencies |
+| `mvnw.cmd` | Maven Wrapper for Windows |
+
+### Important Terms
+
+- **Dependency:** An external library required by our project.
+- **Maven:** A build and dependency management tool.
+- **Maven Wrapper:** Allows us to run Maven commands without separately installing Maven.
+
+---
+
+## 5. Main Application Class
+
+Our main application file is `DemoApplication.java`.
+
+```java
+package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class DemoApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+
+}
+```
+
+### Line-by-Line Explanation
+
+**1. Package**
+
+```java
+package com.example.demo;
+```
+
+Defines the package to which the Java class belongs.
+
+**2. Import**
+
+```java
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+```
+
+Imports the classes and annotations needed in our program.
+
+**3. @SpringBootApplication**
+
+```java
+@SpringBootApplication
+```
+
+Marks the main Spring Boot application class.
+
+It combines three important annotations:
+
+- `@Configuration`
+- `@EnableAutoConfiguration`
+- `@ComponentScan`
+
+**4. Class Declaration**
+
+```java
+public class DemoApplication
+```
+
+Creates the main Java class.
+
+**5. Main Method**
+
+```java
+public static void main(String[] args)
+```
+
+This is the starting point of our Java application.
+
+**6. SpringApplication.run()**
+
+```java
+SpringApplication.run(DemoApplication.class, args);
+```
+
+Starts the Spring Boot application, creates its application context and starts the embedded web server when the application is configured as a web application.
+
+---
+
+## 6. What is a Controller?
+
+A Controller handles incoming requests from clients and returns appropriate responses.
+
+### Our First Controller
+
+File: `HelloController.java`
+
+```java
+package com.example.demo;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloController {
+
+    @GetMapping("/")
+    public String hello() {
+        return "Hello, Spring Boot!";
+    }
+
+}
+```
+
+### Explanation
+
+**@RestController**
+
+- Marks a class as a REST controller.
+- Handles web requests.
+- Returned values are written directly into the HTTP response body by default.
+
+**@GetMapping("/")**
+
+Maps HTTP GET requests to the `/` URL path.
+
+**public String hello()**
+
+Defines a Java method named `hello()` that returns a String.
+
+**return**
+
+```java
+return "Hello, Spring Boot!";
+```
+
+Returns text to the client as the HTTP response body.
+
+### Important Difference
+
+- `@Controller` is commonly used for web controllers that return views.
+- `@RestController` is commonly used for REST APIs that return data directly.
+
+---
+
+## 7. What is HTTP?
+
+HTTP stands for **Hypertext Transfer Protocol**.
+
+It is a communication protocol used between clients and servers.
+
+### What is a Client?
+
+A client sends requests to a server.
+
+Examples:
+- Google Chrome
+- Mobile applications
+- Postman
+
+### What is a Server?
+
+A server receives requests, processes them and sends responses.
+
+Example: Our Spring Boot application.
+
+### How Does HTTP Communication Work?
+
+1. Client sends an HTTP request.
+2. Server receives the request.
+3. Spring Boot finds the matching controller method.
+4. The Java method executes.
+5. Server sends an HTTP response.
+6. Client receives and displays the response.
+
+### Example
+
+When we open:
+
+`http://localhost:60902/`
+
+The browser sends a GET request to our Spring Boot application.
+
+Spring Boot finds:
+
+```java
+@GetMapping("/")
+```
+
+Then the `hello()` method executes and returns:
+
+`Hello, Spring Boot!`
+
+**Note:** Our project uses `server.port=0`, so the port can change after restarting. Always check the current port in the console.
+
+---
+
+## 8. What is a URL?
+
+URL stands for **Uniform Resource Locator**.
+
+It identifies the location of a resource or endpoint.
+
+Example:
+
+`http://localhost:60902/students`
+
+| Part | Meaning |
+|---|---|
+| `http` | Communication protocol |
+| `localhost` | Our own computer |
+| `60902` | Port number |
+| `/students` | URL path |
+
+### Important Terms
+
+**localhost:** Refers to our own computer.
+
+**Port:** A communication endpoint used by applications on a computer.
+
+**Endpoint:** A specific access point in an API through which a client communicates with an application.
+
+### Why Do We Use URLs?
+
+URLs help clients communicate with specific endpoints in our application.
+
+Examples:
+
+- `/students` → Student-related endpoint.
+- `/students/1` → Endpoint for student with ID 1.
+- `/welcome` → Welcome endpoint.
+
+The developer designs the URL paths based on the application's resources and features.
+
+---
+
+## 9. What is a REST API?
+
+REST stands for **Representational State Transfer**.
+
+REST is an architectural style used to design APIs that allow clients and servers to communicate.
+
+API stands for **Application Programming Interface**.
+
+REST APIs commonly use HTTP methods to perform operations on resources.
+
+### Four Important HTTP Methods
+
+| HTTP Method | Purpose | Example |
+|---|---|---|
+| GET | Retrieve data | Get all students |
+| POST | Create data | Add a student |
+| PUT | Update or replace data | Update student details |
+| DELETE | Delete data | Delete a student |
+
+### Memory Trick
+
+- GET → Get information.
+- POST → Create information.
+- PUT → Update information.
+- DELETE → Remove information.
+
+---
+
+## 10. How to Design URLs?
+
+Imagine we are developing a Student Management System.
+
+We have five requirements:
+
+| Requirement | HTTP Method | URL |
+|---|---|---|
+| Get all students | GET | `/students` |
+| Get student 25 | GET | `/students/25` |
+| Add a student | POST | `/students` |
+| Update student 25 | PUT | `/students/25` |
+| Delete student 25 | DELETE | `/students/25` |
+
+### Four Steps to Design a URL
+
+1. Identify the feature.
+2. Identify the resource.
+3. Choose the HTTP method.
+4. Design the URL path.
+
+### Example
+
+Requirement: Display details of student whose ID is 25.
+
+- Feature: Display student details.
+- Resource: Students.
+- HTTP method: GET.
+- URL: `/students/25`.
+
+Final endpoint:
+
+`GET /students/25`
+
+**Important:** The same URL can be used with different HTTP methods. The method and URL together identify the requested operation.
+
+---
+
+## 11. Writing Multiple Endpoints in Spring Boot
+
+Example:
+
+```java
+package com.example.demo;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloController {
+
+    @GetMapping("/")
+    public String hello() {
+        return "Hello, Spring Boot!";
+    }
+
+    @GetMapping("/welcome")
+    public String welcome() {
+        return "Welcome to my first Spring Boot application!";
+    }
+
+    @GetMapping("/student")
+    public String student() {
+        return "Student Name: Nikit";
+    }
+
+}
+```
+
+### Understanding the Code
+
+- `/` calls the `hello()` method.
+- `/welcome` calls the `welcome()` method.
+- `/student` calls the `student()` method.
+
+Each URL path is connected to a particular method using `@GetMapping`.
+
+**Note:** These are simple GET endpoints that return text. We will learn how to send and receive actual student data later.
+
+---
+
+## 12. Why Do We Need URLs Instead of Just Clicking Run?
+
+In a normal Java console application:
+
+1. Click Run.
+2. Main method executes.
+3. Output appears in the Eclipse Console.
+
+In a Spring Boot web application:
+
+1. Click Run to start the application.
+2. Embedded server starts.
+3. Application waits for HTTP requests.
+4. Client sends a request using a URL and HTTP method.
+5. Matching controller method executes.
+6. Server returns a response.
+
+**Remember:**
+
+Clicking Run starts the server.
+
+Sending an HTTP request executes the matching endpoint.
+
+Controller methods do not all execute automatically when the application starts.
+
+### Can We Use Other Tools Instead of Chrome?
+
+Yes! We can send HTTP requests using:
+
+- Google Chrome (mainly for simple GET requests).
+- Postman.
+- VS Code REST Client.
+- Java programs.
+- Automated tests.
+
+Chrome is just one type of HTTP client.
+
+---
+
+## 13. Complete Client-Server Communication Flow
+
+```text
+          CLIENT
+      (Web Browser)
+             |
+             |
+       HTTP REQUEST
+       GET /students
+             |
+             v
+       SPRING BOOT
+             |
+             v
+          TOMCAT
+             |
+             v
+        CONTROLLER
+             |
+             v
+        JAVA METHOD
+             |
+             v
+       HTTP RESPONSE
+             |
+             v
+          CLIENT
+      (Web Browser)
+```
+
+### Remember the Flow
+
+Client → Request → Server → Controller → Method → Response → Client.
+
+---
+
+## 14. Important Terms – Quick Revision
+
+| Term | Meaning |
+|---|---|
+| Framework | Reusable structure that helps build applications |
+| Dependency | External library required by a project |
+| Maven | Build and dependency management tool |
+| Tomcat | Web server and servlet container |
+| Controller | Handles incoming web requests |
+| Endpoint | Specific access point in an API |
+| HTTP | Communication protocol |
+| REST | Architectural style for API design |
+| API | Application Programming Interface |
+| URL | Uniform Resource Locator |
+| localhost | Our own computer |
+| Port | Communication endpoint |
+| Request | Message sent by a client |
+| Response | Message returned by a server |
+
+---
+
+## 15. Practice Questions with Answers
+
+### Q1. What is Spring Boot?
+
+**Answer:** Spring Boot is a Java framework that simplifies Spring application development. It helps us create applications quickly with less configuration.
+
+### Q2. What is the difference between Spring and Spring Boot?
+
+**Answer:**
+- Spring Framework requires more manual configuration.
+- Spring Boot simplifies configuration and provides features like auto-configuration and embedded servers.
+
+### Q3. What is Maven?
+
+**Answer:** Maven is a build and dependency management tool. It helps manage project libraries and build Java applications.
+
+### Q4. What is the purpose of pom.xml?
+
+**Answer:** `pom.xml` is the Maven configuration file. It contains project information, dependencies and build settings.
+
+### Q5. What does @SpringBootApplication do?
+
+**Answer:** It marks the main Spring Boot application class. It combines:
+- `@Configuration`
+- `@EnableAutoConfiguration`
+- `@ComponentScan`
+
+### Q6. What is the purpose of SpringApplication.run()?
+
+**Answer:** It starts the Spring Boot application, creates the application context and starts the embedded web server when configured as a web application.
+
+### Q7. What is a Controller?
+
+**Answer:** A Controller handles incoming requests from clients and returns appropriate responses.
+
+### Q8. What is the difference between @Controller and @RestController?
+
+**Answer:**
+- `@Controller` is commonly used for web controllers that return views.
+- `@RestController` is commonly used for REST APIs and writes returned values directly into the HTTP response body by default.
+
+### Q9. What is HTTP?
+
+**Answer:** HTTP stands for Hypertext Transfer Protocol. It is a communication protocol used between clients and servers.
+
+### Q10. What is the difference between a client and a server?
+
+**Answer:**
+- Client sends requests. Example: Web browser.
+- Server receives requests, processes them and sends responses. Example: Spring Boot application.
+
+### Q11. What is a REST API?
+
+**Answer:** REST stands for Representational State Transfer. It is an architectural style used to design APIs that allow clients and servers to communicate using HTTP.
+
+### Q12. What is an endpoint?
+
+**Answer:** An endpoint is a specific access point in an API through which a client communicates with an application.
+
+Example: `/students`
+
+### Q13. What is the purpose of @GetMapping?
+
+**Answer:** `@GetMapping` maps HTTP GET requests to a particular URL path and executes the associated Java method.
+
+Example:
+
+```java
+@GetMapping("/welcome")
+public String welcome() {
+    return "Welcome!";
+}
+```
+
+### Q14. Why do we use URLs in Spring Boot?
+
+**Answer:** URLs identify the endpoints through which clients send requests to our Spring Boot application.
+
+Example: `/students` can represent the students resource.
+
+### Q15. What is the difference between GET and POST?
+
+**Answer:**
+- GET is used to retrieve data from the server.
+- POST is commonly used to create or submit new data to the server.
+
+---
+
+## 16. Quick Memory Tricks
+
+| Concept | Easy way to remember |
+|---|---|
+| GET | Get information |
+| POST | Create information |
+| PUT | Update information |
+| DELETE | Remove information |
+| Controller | Handles requests |
+| Maven | Manages dependencies |
+| Tomcat | Handles web requests |
+| URL | Address of an endpoint |
+| HTTP | Communication between client and server |
+| REST API | Common design style for APIs |
+
+---
+
+## 17. Day 1 Practical Tasks
+
+- [ ] Create a Spring Boot project.
+- [ ] Import the project into Eclipse.
+- [ ] Understand the project structure.
+- [ ] Understand `DemoApplication.java`.
+- [ ] Understand `@SpringBootApplication`.
+- [ ] Create `HelloController.java`.
+- [ ] Understand `@RestController`.
+- [ ] Understand `@GetMapping`.
+- [ ] Run the Spring Boot application.
+- [ ] Open the application using localhost.
+- [ ] Practise multiple GET endpoints.
+- [ ] Revise HTTP methods and URL design.
+- [ ] Answer all 15 practice questions.
+
+---
+
+## Final Revision
+
+1. Java is the programming language.
+2. Spring Boot simplifies Spring application development.
+3. Maven manages dependencies and builds projects.
+4. Tomcat handles incoming web requests.
+5. `@SpringBootApplication` marks the main application class.
+6. `SpringApplication.run()` starts the application.
+7. `@RestController` defines a REST controller.
+8. `@GetMapping` maps GET requests to URL paths.
+9. HTTP enables client-server communication.
+10. REST is an architectural style for designing APIs.
+11. GET retrieves data.
+12. POST creates data.
+13. PUT updates or replaces data.
+14. DELETE deletes data.
+15. A URL identifies the endpoint path.
+
+**Day 1 Status:** Concepts explained and basic GET endpoint practice introduced. Complete the practical checklist and revision questions before moving ahead.
+
+**Remember:** Understand first, practise second, memorise naturally. 🚀
